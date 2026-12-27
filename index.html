@@ -20,7 +20,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: #000; color: var(--text); font: 1.0625rem/1.55 Inter, "Helvetica Neue", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased; }
-  h1, h2, p, dl, dd, blockquote { margin: 0; }
+  h1, h2, p, dl, dd { margin: 0; }
   h1, h2 { font-weight: 500; letter-spacing: -.045em; line-height: 1.04; text-wrap: balance; }
   h1 { font-size: clamp(2.75rem, 4.6vw, 5.5rem); }
   h2 { font-size: clamp(2.25rem, 4.4vw, 4rem); }
@@ -55,9 +55,6 @@
   dt { font-size: 1.25rem; letter-spacing: -.02em; }
   dd { margin-top: .375rem; color: var(--muted); }
   .note { margin-top: 1.25rem; font-size: .9375rem; }
-
-  blockquote { width: fit-content; max-width: 22em; margin-left: auto; padding: 1.1em 1.3em; border-radius: 1.1em 1.1em .25em; background: var(--text); color: #000;
-    font-size: clamp(1.375rem, 3vw, 2.5rem); line-height: 1.25; letter-spacing: -.03em; }
 
   .end { margin-top: clamp(5rem, 11vw, 10rem); }
   footer { padding: 2rem var(--gutter) 3rem; color: var(--muted); font-size: .875rem; text-align: center; }
@@ -128,14 +125,14 @@
   <section>
     <div class="say">
       <h2>Or just say what you want.</h2>
-      <p>Write it the way you’d tell a friend, and the room and the machines appear while you read the answer. If you don’t like it, one Undo brings the old gym back.</p>
+      <p>Write it the way you’d tell a friend, and the room fills up while you read the answer. If you don’t like it, one Undo brings the old gym back. This is what one sentence built.</p>
     </div>
-    <blockquote>Build me a small hotel gym, 8 by 6 metres, mostly cardio. Budget 35,000 euros.</blockquote>
+    <video src="media/ask.mp4" poster="media/ask.webp" width="1600" height="900" muted playsinline preload="none" aria-label="Someone writes: Build me a small hotel gym, 8 by 6 metres, mostly cardio. Budget 35,000 euros. The room lights up and fills with three treadmills, two ellipticals, a bike and a rower, for €33,467"></video>
   </section>
 
   <section class="room end">
-    <img src="media/end.webp" width="1600" height="900" loading="lazy" alt="The back wall of the finished gym, with machines on both sides">
-    <h2>Build it before you build it.</h2>
+    <img src="media/end.webp" width="1600" height="900" loading="lazy" alt="The back wall of the finished gym, with machines on both sides and the end of the turf lane">
+    <h2>Now build yours.</h2>
     <p>Gym Builder is coming soon.</p>
   </section>
 </main>
