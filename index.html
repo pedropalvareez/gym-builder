@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Builder: coming soon</title>
+<meta name="description" content="Design a gym, walk around inside it and see what it costs, before you buy a single machine. Coming soon.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="This gym doesn’t exist. Yet.">
+<meta property="og:description" content="Design a gym, walk around inside it and see what it costs, before you buy a single machine. Coming soon.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f2f2f2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: Inter; src: url("fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root { color-scheme: dark; --text: #f2f2f2; --muted: #a3a3a3; --line: #262626; --gutter: max(1.25rem, 5vw); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #000; color: var(--text); font: 1.0625rem/1.55 Inter, "Helvetica Neue", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  h1, h2, p, dl, dd, blockquote { margin: 0; }
+  h1, h2 { font-weight: 500; letter-spacing: -.045em; line-height: 1.04; text-wrap: balance; }
+  h1 { font-size: clamp(2.75rem, 4.6vw, 5.5rem); }
+  h2 { font-size: clamp(2.25rem, 4.4vw, 4rem); }
+  video, img { display: block; width: 100%; height: auto; }
+
+  header { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem var(--gutter); font-weight: 500; letter-spacing: -.02em; }
+  header b { display: flex; align-items: center; gap: .5rem; font-weight: inherit; }
+  header b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--text); }
+  header span { padding: .375rem .875rem; border-radius: 99px; background: var(--text); color: #000; font-size: .875rem; }
+
+  /* The title hangs on the back wall of the room, the only calm part of the picture. */
+  .room { position: relative; height: 100svh; min-height: 35rem; display: grid; text-align: center; overflow: hidden; }
+  .room > * { grid-area: 1 / 1; }
+  .room video, .room img { height: 100%; min-height: 0; object-fit: cover; }
+  .room::after { content: ""; grid-area: 1 / 1; background: linear-gradient(#000c, #0000 22%, #0000 58%, #000d 84%, #000); }
+  .room h1, .room h2 { z-index: 1; place-self: center; max-width: 9.5em; margin-top: 4vh; padding-inline: 1rem; text-shadow: 0 0 2rem #000, 0 0 .5rem #000a; }
+  .room p { z-index: 1; place-self: end center; max-width: 36rem; padding: 0 var(--gutter) clamp(2rem, 6vh, 4rem); font-size: clamp(1.0625rem, 1.5vw, 1.25rem); text-wrap: balance; }
+
+  main > section:not(.room) { max-width: calc(80rem + 2 * var(--gutter)); margin-inline: auto; padding: clamp(5rem, 11vw, 10rem) var(--gutter) 0; }
+  .say { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 4rem; align-items: end; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .say p, .note { color: var(--muted); }
+  .say p { max-width: 34rem; }
+
+  .total { font-size: clamp(3.5rem, 20vw, 18.75rem); font-weight: 500; letter-spacing: -.065em; line-height: .9; font-variant-numeric: tabular-nums; }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2rem; margin: clamp(2rem, 4vw, 3.5rem) 0 1.5rem; }
+  dl div { padding-top: 1rem; border-top: 1px solid var(--line); }
+  dt { color: var(--muted); }
+  dd { font-size: 1.5rem; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .note { max-width: 44rem; font-size: .9375rem; }
+
+  blockquote { width: fit-content; max-width: 22em; margin-left: auto; padding: 1.1em 1.3em; border-radius: 1.1em 1.1em .25em; background: var(--text); color: #000;
+    font-size: clamp(1.375rem, 3vw, 2.5rem); line-height: 1.25; letter-spacing: -.03em; }
+
+  .end { margin-top: clamp(5rem, 11vw, 10rem); }
+  footer { padding: 2rem var(--gutter) 3rem; color: var(--muted); font-size: .875rem; text-align: center; }
+
+  @media (max-width: 47.99rem), (max-aspect-ratio: 1) {
+    /* A tall screen would show only the empty aisle: the picture moves to the machines and the words go under it. */
+    .room { height: auto; min-height: 0; text-align: left; }
+    .room > * { grid-area: auto; }
+    .room video, .room img { height: 58svh; object-position: 14% 50%; grid-area: 1 / 1; }
+    .room::after { background: linear-gradient(#000c, #0000 25%, #0000 65%, #000); }
+    .room h1, .room h2 { place-self: start; margin-top: 1.25rem; padding-inline: var(--gutter); }
+    .room p { place-self: start; padding-block: 1rem 0; color: var(--muted); }
+    .say, dl { grid-template-columns: 1fr; }
+    dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: .75rem; }
+    dd { font-size: 1.25rem; }
+    footer { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header><b>Gym Builder</b><span>Coming soon</span></header>
+<main>
+  <section class="room">
+    <video src="media/build.mp4" poster="media/build.webp" width="1600" height="900" muted playsinline aria-label="An empty room fills with gym machines, two at a time"></video>
+    <h1>This gym doesn’t exist. Yet.</h1>
+    <p>With Gym Builder you’ll design a gym, walk around inside it and see what it costs, before you buy a single machine. Coming soon.</p>
+  </section>
+
+  <section>
+    <div class="say">
+      <h2>Put every machine where it goes.</h2>
+      <p>Pick from more than 1,100 pieces of equipment by 62 brands and drag each one into place. The distances to everything around it are on the floor while you move it, and its outline stays red until it fits. Sizes come from the makers wherever they publish them.</p>
+    </div>
+    <video src="media/place.mp4" poster="media/place.webp" width="1600" height="900" muted playsinline preload="none" aria-label="A squat machine is dragged across the floor into a gap, with the distance to its neighbours in metres"></video>
+  </section>
+
+  <section>
+    <div class="say">
+      <h2>Walk through it before it’s built.</h2>
+      <p>Choose the walls, the floor, the lights and the time of day. Then go in, look around and walk between the machines.</p>
+    </div>
+    <video src="media/walk.mp4" poster="media/walk.webp" width="1600" height="900" muted playsinline preload="none" aria-label="A walk down the middle of a dark gym, past two rows of machines"></video>
+  </section>
+
+  <section>
+    <div class="say">
+      <h2>Know what it costs.</h2>
+      <p>The total follows every change you make. This is the gym in these pictures. When yours is right, send it to anyone as a link or a PDF.</p>
+    </div>
+    <p class="total">€123,068</p>
+    <dl>
+      <div><dt>20 machines</dt><dd>€111,056</dd></div>
+      <div><dt>286 m² of rubber tiles</dt><dd>€12,012</dd></div>
+      <div><dt>Longest delivery</dt><dd>~120 days</dd></div>
+    </dl>
+    <p class="note">€32,406 of the machines is at published prices and €78,650 is our estimate. It’s a budget to start from, not a quote.</p>
+  </section>
+
+  <section>
+    <div class="say">
+      <h2>Or just say what you want.</h2>
+      <p>Write it the way you’d tell a friend, and the room and the machines appear while you read the answer. If you don’t like it, one Undo brings the old gym back.</p>
+    </div>
+    <blockquote>Build me a small hotel gym, 8 by 6 metres, mostly cardio. Budget 35,000 euros.</blockquote>
+  </section>
+
+  <section class="room end">
+    <img src="media/end.webp" width="1600" height="900" loading="lazy" alt="The back wall of the finished gym, with machines on both sides">
+    <h2>Build it before you build it.</h2>
+    <p>Gym Builder is coming soon.</p>
+  </section>
+</main>
+<footer>Every picture here was made in Gym Builder. Brand names belong to their owners, and Gym Builder is not affiliated with them.</footer>
+<script>
+  // Each clip plays once, when it comes into view. If motion is unwanted or the browser refuses to play, its picture stays.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const view = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+      if (isIntersecting) { view.unobserve(target); target.play().catch(() => {}); }
+    }), { threshold: .5 });
+    document.querySelectorAll("video").forEach((video) => view.observe(video));
+  }
+</script>
+</body>
+</html>
