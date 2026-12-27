@@ -45,12 +45,11 @@
   .say p, .note { color: var(--muted); }
   .say p { max-width: 34rem; }
 
-  .total { font-size: clamp(3.5rem, 20vw, 18.75rem); font-weight: 500; letter-spacing: -.065em; line-height: .9; font-variant-numeric: tabular-nums; }
-  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2rem; margin: clamp(2rem, 4vw, 3.5rem) 0 1.5rem; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: clamp(1.75rem, 3vw, 2.75rem) 2.5rem; margin: clamp(2rem, 4vw, 3.5rem) 0 0; }
   dl div { padding-top: 1rem; border-top: 1px solid var(--line); }
-  dt { color: var(--muted); }
-  dd { font-size: 1.5rem; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .note { max-width: 44rem; font-size: .9375rem; }
+  dt { font-size: 1.25rem; letter-spacing: -.02em; }
+  dd { margin-top: .375rem; color: var(--muted); }
+  .note { margin-top: 1.25rem; font-size: .9375rem; }
 
   blockquote { width: fit-content; max-width: 22em; margin-left: auto; padding: 1.1em 1.3em; border-radius: 1.1em 1.1em .25em; background: var(--text); color: #000;
     font-size: clamp(1.375rem, 3vw, 2.5rem); line-height: 1.25; letter-spacing: -.03em; }
@@ -66,9 +65,7 @@
     .room::after { background: linear-gradient(#000c, #0000 25%, #0000 65%, #000); }
     .room h1, .room h2 { place-self: start; margin-top: 1.25rem; padding-inline: var(--gutter); }
     .room p { place-self: start; padding-block: 1rem 0; color: var(--muted); }
-    .say, dl { grid-template-columns: 1fr; }
-    dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: .75rem; }
-    dd { font-size: 1.25rem; }
+    .say { grid-template-columns: 1fr; }
     footer { text-align: left; }
   }
 </style>
@@ -84,32 +81,43 @@
 
   <section>
     <div class="say">
-      <h2>Put every machine where it goes.</h2>
-      <p>Pick from more than 1,100 pieces of equipment by 62 brands and drag each one into place. The distances to everything around it are on the floor while you move it, and its outline stays red until it fits. Sizes come from the makers wherever they publish them.</p>
+      <h2>Over 1,100 pieces of equipment to choose from.</h2>
+      <p>Machines, racks, benches, cardio and free weights by 62 brands. Pick one and drag it into place: the distances to everything around it are on the floor while you move it, and its outline stays red until it fits.</p>
     </div>
     <video src="media/place.mp4" poster="media/place.webp" width="1600" height="900" muted playsinline preload="none" aria-label="A squat machine is dragged across the floor into a gap, with the distance to its neighbours in metres"></video>
   </section>
 
   <section>
     <div class="say">
-      <h2>Walk through it before it’s built.</h2>
-      <p>Choose the walls, the floor, the lights and the time of day. Then go in, look around and walk between the machines.</p>
+      <h2>Change anything you like.</h2>
+      <p>This is one gym, seen from one spot. Only the floor, the walls, the windows and the light change. You’ll be able to change a lot more than that, and here is some of it.</p>
     </div>
-    <video src="media/walk.mp4" poster="media/walk.webp" width="1600" height="900" muted playsinline preload="none" aria-label="A walk down the middle of a dark gym, past two rows of machines"></video>
+    <video src="media/change.mp4" poster="media/change.webp" width="1600" height="900" muted playsinline preload="none" aria-label="The same gym changes its floor, its walls and its light: dark with rubber tiles, then wood, green walls, daylight, white walls and an evening sun"></video>
+    <dl>
+      <div><dt>The room</dt><dd>Set the width, the length and the number of floors. Then add what your place really has: columns, walls, bathrooms, a reception.</dd></div>
+      <div><dt>Floor and walls</dt><dd>Rubber, wood, vinyl or turf underfoot. Walls from warm white to raw concrete. You see each one in the room as soon as you pick it.</dd></div>
+      <div><dt>Day and night</dt><dd>See the gym at noon with the sun coming in, or late in the evening with only the lamps on.</dd></div>
+      <div><dt>A turf lane</dt><dd>Lay a lane for sleds and sprints down the room, and stretch it, turn it or move it until it’s where you want it.</dd></div>
+      <div><dt>Room to train</dt><dd>Choose how much space the machines keep between them. If one stands in the way of another, you’re told which and by how much.</dd></div>
+      <div><dt>A tape measure</dt><dd>Will it fit next to the column? Tap two points in the room and read the distance.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <div class="say">
+      <h2>Walk through it before it’s built.</h2>
+      <p>Stand at the door, look around and walk between the machines, at the height of your own eyes. You’ll notice what a drawing never shows you.</p>
+    </div>
+    <video src="media/walk.mp4" poster="media/walk.webp" width="1600" height="900" muted playsinline preload="none" aria-label="A walk down the turf lane of a dark gym, between two rows of machines"></video>
   </section>
 
   <section>
     <div class="say">
       <h2>Know what it costs.</h2>
-      <p>The total follows every change you make. This is the gym in these pictures. When yours is right, send it to anyone as a link or a PDF.</p>
+      <p>The total follows every machine you add or take out. When your gym is right, send it to anyone as a link, or as a PDF with the pictures, a plan to scale and the list of machines.</p>
     </div>
-    <p class="total">€123,068</p>
-    <dl>
-      <div><dt>20 machines</dt><dd>€111,056</dd></div>
-      <div><dt>286 m² of rubber tiles</dt><dd>€12,012</dd></div>
-      <div><dt>Longest delivery</dt><dd>~120 days</dd></div>
-    </dl>
-    <p class="note">€32,406 of the machines is at published prices and €78,650 is our estimate. It’s a budget to start from, not a quote.</p>
+    <video src="media/total.mp4" poster="media/total.webp" width="1600" height="900" muted playsinline preload="none" aria-label="Machines arrive two at a time and the total goes up with each pair, to €123,896 for 20 machines"></video>
+    <p class="note">Some prices were published by the brand or a seller, and the rest are our estimates. It’s a budget to start from, not a quote.</p>
   </section>
 
   <section>
