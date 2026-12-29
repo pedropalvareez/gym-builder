@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gym Builder: coming soon</title>
+<title>Griditect: coming soon</title>
 <meta name="description" content="Design a gym, walk around inside it and see what it costs, before you buy a single machine. Coming soon.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="This gym doesn’t exist. Yet.">
@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://pedropalvareez.github.io/gym-builder/">
 <meta property="og:image" content="https://pedropalvareez.github.io/gym-builder/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f2f2f2'/%3E%3C/svg%3E">
+<link rel="icon" href="media/icon.svg">
 <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face { font-family: Inter; src: url("fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -34,7 +34,7 @@
   header { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center;
     padding: 1.25rem var(--gutter); font-weight: 500; letter-spacing: -.02em; }
   header b { display: flex; align-items: center; gap: .5rem; font-weight: inherit; }
-  header b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--text); }
+  header img { width: auto; height: 24px; }
   header span { padding: .375rem .875rem; border-radius: 99px; background: var(--text); color: #000; font-size: .875rem; }
 
   /* The title hangs on the back wall of the room, the only calm part of the picture. */
@@ -73,12 +73,12 @@
 </style>
 </head>
 <body>
-<header><b>Gym Builder</b><span>Coming soon</span></header>
+<header><b><img src="media/logo.svg" alt="" width="19" height="24">Griditect</b><span>Coming soon</span></header>
 <main>
   <section class="room">
     <video src="media/build.mp4" poster="media/build.webp" width="1600" height="900" muted playsinline aria-label="An empty room fills with gym machines, two at a time"></video>
     <h1><span>This gym doesn’t exist. Yet.</span> <span>Build it before you build it.</span></h1>
-    <p>With Gym Builder you’ll design a gym, walk around inside it and see what it costs, before you buy a single machine. Coming soon.</p>
+    <p>With Griditect you’ll design a gym, walk around inside it and see what it costs, before you buy a single machine. Coming soon.</p>
   </section>
 
   <section>
@@ -133,10 +133,10 @@
   <section class="room end">
     <img src="media/end.webp" width="1600" height="900" loading="lazy" alt="The back wall of the finished gym, with machines on both sides and the end of the turf lane">
     <h2>Now build yours.</h2>
-    <p>Gym Builder is coming soon.</p>
+    <p>Griditect is coming soon.</p>
   </section>
 </main>
-<footer>Every picture here was made in Gym Builder. Brand names belong to their owners, and Gym Builder is not affiliated with them.</footer>
+<footer>Every picture here was made in Griditect. Brand names belong to their owners, and Griditect is not affiliated with them.</footer>
 <script>
   // Each clip plays once, when it comes into view. If motion is unwanted or the browser refuses to play, its picture stays:
   // the first one shows the finished gym, so its title has to say so too.
